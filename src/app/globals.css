@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+:root {
+  --surface-white: #ffffff;
+  --surface-soft: #f7f8f8;
+  --surface-band: #eaeded;
+  --border-crisp: #d5d9d9;
+  --ink-primary: #0f1111;
+  --ink-secondary: #565959;
+  --accent-cta: #ffd814;
+  --accent-cta-hover: #f7ca00;
+  --accent-cta-border: #fcd200;
+  --accent-link: #007185;
+  --accent-link-hover: #c7511f;
+  --whatsapp: #16a34a;
+  --whatsapp-hover: #15803d;
+  --nav-top: #131921;
+  --nav-sub: #232f3e;
+}
+
+@layer base {
+  html {
+    background-color: var(--surface-soft);
+    color: var(--ink-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--surface-soft);
+    color: var(--ink-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #007185;
+    outline-offset: 2px;
+  }
+}
+
+/* Primary restrained Amazon-style buy CTA */
+.btn-primary {
+  background-color: var(--accent-cta);
+  border: 1px solid var(--accent-cta-border);
+  color: var(--ink-primary);
+  font-weight: 600;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--accent-cta-hover);
+  border-color: #f2c200;
+}
+
+.btn-primary:disabled {
+  background-color: #eaeded;
+  border-color: #d5d9d9;
+  color: #565959;
+  cursor: not-allowed;
+}
+
+/* Secondary crisp outline button */
+.btn-secondary {
+  background-color: #ffffff;
+  border: 1px solid var(--border-crisp);
+  color: var(--ink-primary);
+  font-weight: 500;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: #f7f8f8;
+  border-color: #a6aaaa;
+}
+
+/* Reserved strictly for WhatsApp confirmation & outreach actions */
+.btn-whatsapp {
+  background-color: var(--whatsapp);
+  border: 1px solid var(--whatsapp);
+  color: #ffffff;
+  font-weight: 600;
+  transition: background-color 150ms ease;
+}
+
+.btn-whatsapp:hover:not(:disabled) {
+  background-color: var(--whatsapp-hover);
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}
