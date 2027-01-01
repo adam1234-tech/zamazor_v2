@@ -10,6 +10,7 @@ import { StoreProvider } from "@/components/StoreProvider";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { CartDrawer } from "@/components/CartDrawer";
+import { Analytics } from "@vercel/analytics/next";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -123,6 +124,7 @@ export default async function RootLayout({
           <Footer categories={navCategories} />
           <CartDrawer />
         </StoreProvider>
+        <Analytics />
       </body>
     </html>
   );
